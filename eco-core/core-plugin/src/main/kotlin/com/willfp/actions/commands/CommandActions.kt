@@ -1,13 +1,14 @@
 package com.willfp.actions.commands
 
-import com.willfp.actions.ActionsPlugin
-import com.willfp.actions.actions.Actions
+import com.willfp.actions.actions.service.ActionService
 import wiki.ecohub.core.command.command
 import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun ActionsPlugin.actionsCommand() = command(name = "actions", permission = "actions.command.actions") {
-    reloadSubcommand(
-        "actions.command.reload",
-        "count" to { Actions.values().size }
-    )
-}
+internal fun EcoPlugin.actionsCommand(actions: ActionService) =
+    command(name = "actions", permission = "actions.command.actions") {
+        reloadSubcommand(
+            "actions.command.reload",
+            "count" to { actions.getActions().size }
+        )
+    }
