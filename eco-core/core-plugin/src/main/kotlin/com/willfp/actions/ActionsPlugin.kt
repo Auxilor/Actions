@@ -63,23 +63,17 @@ class ActionsPlugin : EcoPlugin() {
     override fun getCustomCharts() = listOf(
         EcoMetricsChart.SingleLine("total_actions") { actionService.getActions().size },
         EcoMetricsChart.SingleLine("enabled_actions") { actionService.getActions().count { it.isEnabled } },
-        EcoMetricsChart.SimplePie("cooldown_message_enabled") {
-            if (configYml.getBool("cooldown.message-enabled")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("cooldown_actionbar") {
-            if (configYml.getBool("cooldown.in-actionbar")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("cooldown_sound") {
-            if (configYml.getBool("cooldown.sound")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("telekinesis_on_players") {
-            if (configYml.getBool("effects.telekinesis.on-players")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("use_setblock_break") {
-            if (configYml.getBool("effects.use-setblock-break")) "enabled" else "disabled"
-        },
+        toggleChart(id = "cooldown_message_enabled", path = "cooldown.message-enabled"),
+        toggleChart(id = "cooldown_actionbar", path = "cooldown.in-actionbar"),
+        toggleChart(id = "cooldown_sound", path = "cooldown.sound"),
+        toggleChart(id = "telekinesis_on_players", path = "effects.telekinesis.on-players"),
+        toggleChart(id = "use_setblock_break", path = "effects.use-setblock-break"),
         EcoMetricsChart.SimplePie("plugin_version") {
             if (BuildConfig.FREE_VERSION) "Free" else "Premium"
         }
     )
+
+    private fun toggleChart(id: String, path: String) = EcoMetricsChart.SimplePie(id) {
+        if (configYml.getBool(path)) "enabled" else "disabled"
+    }
 }
