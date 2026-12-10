@@ -1,22 +1,14 @@
 package com.willfp.actions.commands
 
-import com.willfp.actions.plugin
-import com.willfp.eco.core.command.impl.PluginCommand
-import org.bukkit.command.CommandSender
+import com.willfp.actions.actions.service.ActionService
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandActions : PluginCommand(
-    plugin,
-    "actions",
-    "actions.command.actions",
-    false
-) {
-    init {
-        this.addSubcommand(CommandReload)
-    }
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
+internal fun EcoPlugin.actionsCommand(actions: ActionService) =
+    command(name = "actions", permission = "actions.command.actions") {
+        reloadSubcommand(
+            "actions.command.reload",
+            "count" to { actions.getActions().size }
         )
     }
-}
