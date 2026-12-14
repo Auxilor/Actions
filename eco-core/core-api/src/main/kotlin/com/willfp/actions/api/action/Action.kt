@@ -5,6 +5,9 @@ interface Action {
     /** The ID, taken from the file name. */
     val id: String
 
-    /** Whether the action is enabled, from `enabled` in its config. A disabled action has no effects and is never met. */
+    /**
+     * Whether the action is enabled, from `enabled` in its config.
+     * A disabled action has no effects and is never met.
+     */
     val isEnabled: Boolean
 }
