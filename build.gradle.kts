@@ -10,7 +10,7 @@ plugins {
     id("wiki.ecohub.eco-modules") version "1.0.0"
 }
 
-group = "com.willfp"
+group = "wiki.ecohub"
 version = findProperty("version")!!
 val useGradleVersions = findProperty("useGradleVersions") == "true" || gradle.startParameter.taskNames.any { it.contains("publishToAuxilor") }
 val ecoApiVersion = findProperty("eco-api-version")

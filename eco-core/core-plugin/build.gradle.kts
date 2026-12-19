@@ -2,7 +2,7 @@ import wiki.ecohub.gradle.modules.EcoModulesExtension
 
 apply(plugin = "wiki.ecohub.eco-modules")
 
-group = "com.willfp"
+group = "wiki.ecohub"
 version = rootProject.version
 
 val freeVersion = rootProject.hasProperty("free")
@@ -17,11 +17,11 @@ sourceSets {
 val generateBuildConfig by tasks.registering {
     outputs.dir(buildConfigDir)
     doFirst {
-        val file = buildConfigDir.get().file("com/willfp/actions/BuildConfig.kt").asFile
+        val file = buildConfigDir.get().file("wiki/ecohub/actions/BuildConfig.kt").asFile
         file.parentFile.mkdirs()
         file.writeText(
             """
-            package com.willfp.actions
+            package wiki.ecohub.actions
 
             object BuildConfig {
                 const val FREE_VERSION = $freeVersion
