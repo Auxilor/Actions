@@ -12,7 +12,7 @@ plugins {
 
 group = "wiki.ecohub"
 version = findProperty("version")!!
-val useGradleVersions = findProperty("useGradleVersions") == "true" || gradle.startParameter.taskNames.any { it.contains("publishToAuxilor") }
+val useGradleVersions = findProperty("useGradleVersions") == "true" || gradle.startParameter.taskNames.any { it.contains("publishToEcoHub") }
 val ecoApiVersion = findProperty("eco-api-version")
 
 base {
@@ -31,30 +31,30 @@ configure<EcoModulesExtension> {
 
 publishing {
     publications {
-        // maven-private: only the shaded jar
+        // releases: only the shaded jar
         create<MavenPublication>("private") {
             artifactId = if (project.hasProperty("free")) "${rootProject.name}-Free" else rootProject.name
         }
-        // maven-releases (served publicly via the maven-public group): the API jar
+        // api: the API jar
         create<MavenPublication>("release") {
             artifactId = if (project.hasProperty("free")) "${rootProject.name}-Free" else rootProject.name
         }
     }
     repositories {
         maven {
-            name = "Auxilor"
-            url = uri("https://repo.auxilor.io/repository/maven-private/")
+            name = "EcoHub"
+            url = uri("https://ecohub.wiki/maven/releases/")
             credentials {
-                username = System.getenv("MAVEN_USERNAME")
-                password = System.getenv("MAVEN_PASSWORD")
+                username = findProperty("ecohubUsername") as String?
+                password = findProperty("ecohubKey") as String?
             }
         }
         maven {
-            name = "AuxilorReleases"
-            url = uri("https://repo.auxilor.io/repository/maven-releases/")
+            name = "EcoHubApi"
+            url = uri("https://ecohub.wiki/maven/api/")
             credentials {
-                username = System.getenv("MAVEN_USERNAME")
-                password = System.getenv("MAVEN_PASSWORD")
+                username = findProperty("ecohubUsername") as String?
+                password = findProperty("ecohubKey") as String?
             }
         }
     }
@@ -82,10 +82,10 @@ afterEvaluate {
 tasks.matching { it.name.startsWith("generatePomFileFor") }.configureEach {
     mustRunAfter(tasks.named("clean"))
 }
-tasks.register("publishToAuxilor") {
+tasks.register("publishToEcoHub") {
     dependsOn(
-        "publishPrivatePublicationToAuxilorRepository",
-        "publishReleasePublicationToAuxilorReleasesRepository",
+        "publishPrivatePublicationToEcoHubRepository",
+        "publishReleasePublicationToEcoHubApiRepository",
     )
 }
 
@@ -100,7 +100,7 @@ allprojects {
         mavenCentral()
 
         maven("https://repo.papermc.io/repository/maven-public/")
-        maven("https://repo.auxilor.io/repository/maven-public/")
+        maven("https://ecohub.wiki/maven/api/")
         maven("https://jitpack.io")
     }
 
