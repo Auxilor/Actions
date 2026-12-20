@@ -9,7 +9,7 @@ Actions exposes a PlaceholderAPI placeholder for every action you create, so oth
 | --- | --- |
 | `%actions_<id>_is_met%` | Returns `1` if the action's conditions are met for the player, or `0` if not. Replace `<id>` with the action's file name. |
 
-For example, an action file named `vip_zone.yml` is read with `%actions_vip_zone_is_met%`. The placeholder evaluates the `conditions` section of that action against the player; the `effects` section is not involved.
+For example, an action file named `vip_zone.yml` is read with `%actions_vip_zone_is_met%`. The placeholder evaluates the `conditions` section of that action against the player; the `effects` section is not involved. The placeholder always returns `0` for a disabled action or an unknown ID.
 
 <hr/>
 
