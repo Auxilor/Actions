@@ -115,5 +115,4 @@ Actions has no placeholders of its own inside action files. Effect arguments can
 
 - **Reuse conditions elsewhere:** see [PlaceholderAPI](placeholderapi).
 - **Reload:** see [Commands and Permissions](commands-and-permissions).
-- **Community configs:** find and share user-made actions on [lrcdb](https://lrcdb.auxilor.io/).
 - **Defaults:** browse the shipped example configs [here](https://github.com/Auxilor/Actions/tree/master/eco-core/core-plugin/src/main/resources/actions).
