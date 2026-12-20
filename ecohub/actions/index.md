@@ -16,6 +16,6 @@ Actions is a no-code automation plugin built on [libreforge](https://hub.auxilor
 
 ## Where to go next
 
-- **Build your first action:** [How to make Actions](how-to-make-a-custom-action) walks you from an empty file to a working result.
+- **Build your first action:** [How to Make a Custom Action](how-to-make-a-custom-action) walks you from an empty file to a working result.
 - **Read conditions from other plugins:** [PlaceholderAPI](placeholderapi) exposes whether an action's conditions are met.
-- **Commands and permissions:** [Commands and Permissions](commands-and-permissions) covers reloading and sharing configs.
+- **Commands and permissions:** [Commands and Permissions](commands-and-permissions) covers reloading configs.
