@@ -33,7 +33,8 @@ publishing {
     publications {
         // releases: only the shaded jar
         create<MavenPublication>("private") {
-            artifactId = if (project.hasProperty("free")) "${rootProject.name}-Free" else rootProject.name
+            // Not the API jar's name: EcoHub allows a version in only one of api/ and releases/.
+            artifactId = if (project.hasProperty("free")) "${rootProject.name}-Free-plugin" else "${rootProject.name}-plugin"
         }
         // api: the API jar
         create<MavenPublication>("release") {
@@ -43,15 +44,17 @@ publishing {
     repositories {
         maven {
             name = "EcoHub"
-            url = uri("https://ecohub.wiki/maven/releases/")
+            // Uploads take no folder: RELEASE on the end of the username puts them in releases/.
+            url = uri("https://ecohub.wiki/maven/")
             credentials {
-                username = findProperty("ecohubUsername") as String?
+                username = (findProperty("ecohubUsername") as String?)?.let { "${it}RELEASE" }
                 password = findProperty("ecohubKey") as String?
             }
         }
         maven {
             name = "EcoHubApi"
-            url = uri("https://ecohub.wiki/maven/api/")
+            // The plain username puts them in api/.
+            url = uri("https://ecohub.wiki/maven/")
             credentials {
                 username = findProperty("ecohubUsername") as String?
                 password = findProperty("ecohubKey") as String?
