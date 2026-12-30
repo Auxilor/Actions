@@ -14,6 +14,7 @@ group = "wiki.ecohub"
 version = findProperty("version")!!
 val useGradleVersions = findProperty("useGradleVersions") == "true" || gradle.startParameter.taskNames.any { it.contains("publishToEcoHub") }
 val ecoApiVersion = findProperty("eco-api-version")
+val ecoHubId = if (hasProperty("free")) "actions-free" else "actions"
 
 base {
     archivesName.set(if (project.hasProperty("free")) "${project.name}-Free" else project.name)
@@ -139,10 +140,12 @@ allprojects {
         }
 
         processResources {
+            inputs.property("ecoHubId", ecoHubId)
             filesMatching(listOf("**plugin.yml", "**eco.yml")) {
                 expand(
                     "version" to project.version,
                     "ecoApiVersion" to ecoApiVersion!!,
+                    "ecoHubId" to ecoHubId,
                     "pluginName" to rootProject.name
                 )
             }
