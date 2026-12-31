@@ -41,7 +41,7 @@ enabled: true # Set to false to stop the effects without deleting the file.
 
 # === Effects: what happens, and when ===
 effects:
-  - id: give_money # The effect to run, from the libreforge effects list.
+  - id: give_money # The effect to run, from the effects list.
     args:
       amount: "0.25 * %victim_level%" # Effect arguments, where placeholders are evaluated as expressions.
     triggers:
@@ -72,7 +72,7 @@ The effects section is the core of the action: it defines what runs, what trigge
 
 ```yaml
 effects:
-  - id: give_money # The effect ID from the libreforge effects list.
+  - id: give_money # The effect ID from the effects list.
     args:
       amount: "0.25 * %victim_level%" # The arguments for that effect.
     triggers:
@@ -83,7 +83,7 @@ effects:
 ```
 
 :::danger Effects are their own system
-Effects, conditions, filters, mutators, and triggers are shared libreforge systems, not unique to Actions. Read [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) to configure this section correctly. To string several effects under one trigger, see [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain).
+Effects, conditions, filters, mutators, and triggers are part of the shared effects system, not unique to Actions. Read [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) to configure this section correctly. To string several effects under one trigger, see [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain).
 :::
 
 ### Conditions
@@ -92,7 +92,7 @@ Conditions are requirements the player must meet for the action to run. An empty
 
 ```yaml
 conditions:
-  - id: above_health # The condition ID from the libreforge conditions list.
+  - id: above_health # The condition ID from the conditions list.
     args:
       health: 10 # This action only runs while the player is above 10 health.
 ```
