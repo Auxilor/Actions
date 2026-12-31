@@ -83,7 +83,7 @@ effects:
 ```
 
 :::danger Effects are their own system
-Effects, conditions, filters, mutators, and triggers are shared libreforge systems, not unique to Actions. Read [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) to configure this section correctly. To string several effects under one trigger, see [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain).
+Effects, conditions, filters, mutators, and triggers are shared libreforge systems, not unique to Actions. Read [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) to configure this section correctly. To string several effects under one trigger, see [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain).
 :::
 
 ### Conditions
@@ -97,11 +97,11 @@ conditions:
       health: 10 # This action only runs while the player is above 10 health.
 ```
 
-Conditions are also what the [`%actions_<id>_is_met%` placeholder](placeholderapi) reads, so you can reuse an action's conditions in other plugins like EcoShop. See [Configuring a Condition](https://hub.auxilor.io/wiki/libreforge/configuring-a-condition) for the full option set.
+Conditions are also what the [`%actions_<id>_is_met%` placeholder](placeholderapi) reads, so you can reuse an action's conditions in other plugins like EcoShop. See [Configuring a Condition](https://ecohub.wiki/wiki/eco/configuring-a-condition) for the full option set.
 
 ## Internal placeholders
 
-Actions has no placeholders of its own inside action files. Effect arguments can use the placeholders of the trigger that fired them, such as `%victim_level%` on `kill`; see [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
+Actions has no placeholders of its own inside action files. Effect arguments can use the placeholders of the trigger that fired them, such as `%victim_level%` on `kill`; see [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect).
 
 :::tip Troubleshooting
 - **Action not running?** Check the file has `enabled: true`: if the key is missing, the action is disabled. Then confirm the trigger matches the event you expect. Run `/actions reload` after every edit.
